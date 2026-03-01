@@ -4,8 +4,9 @@ import 'package:flutter/material.dart';
 
 class NotasLista extends StatelessWidget {
   final List<NotasModel> listaNotas;
+  final Function(Map<String, dynamic>)? agregar;
 
-  const NotasLista({super.key, required this.listaNotas});
+  const NotasLista({super.key, required this.listaNotas, this.agregar});
 
   @override
   Widget build(BuildContext context) {
@@ -14,20 +15,29 @@ class NotasLista extends StatelessWidget {
     return ListView.separated(
       itemCount: listaNotas.length,
       itemBuilder: (context, index) {
+        final nota = listaNotas[index];
         return ListTile(
           title: Text(
-            listaNotas[index].contenido,
+            listaNotas[index].titulo,
+            maxLines: 1,
+            overflow: TextOverflow.ellipsis,
             style: TextStyle(fontSize: 18),
           ),
           trailing: Text(
             listaNotas[index].fecha.toString(),
             style: TextStyle(fontSize: 13, fontWeight: FontWeight.w400),
           ),
-          onTap: () {
-            Navigator.push(
+          onTap: () async {
+            final resultado = await Navigator.push<Map<String, dynamic>>(
               context,
-              MaterialPageRoute(builder: (context) => NotasScreenDetalle(nota: listaNotas[index])),
+              MaterialPageRoute(
+                builder: (_) => NotasScreenDetalle(nota: nota, index: index),
+              ),
             );
+
+            if (resultado != null && agregar != null) {
+              agregar!(resultado);
+            }
           },
         );
       },

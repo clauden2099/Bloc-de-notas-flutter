@@ -1,7 +1,11 @@
 import 'package:bloc_de_notas/presentation/screens/notas_screen.dart';
 import 'package:flutter/material.dart';
+import 'package:intl/date_symbol_data_local.dart';
 
-void main() {
+void main() async{
+  //Establece el idioma de las fechas
+  WidgetsFlutterBinding.ensureInitialized();
+  await  initializeDateFormatting('es_MX', null);
   runApp(const MainApp());
 }
 
